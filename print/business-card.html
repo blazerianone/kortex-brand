@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kortex — business card (print template)</title>
+<!--
+  PRINT-READY TEMPLATE — Kortex business card
+  ------------------------------------------------------------------
+  Trim 85 x 55 mm  +  3 mm bleed all round  =  91 x 61 mm page.
+  Export: Chrome -> Print -> Save as PDF -> Margins: None -> Background graphics: ON.
+  Edit the CARD DETAILS block below. Everything else is brand-locked — see ../CLAUDE.md.
+-->
+<style>
+  /* ---- fonts (relative paths into ../fonts) ---- */
+  @font-face{
+    font-family:"Fraunces"; font-style:normal; font-weight:100 900; font-display:block;
+    src:url("../fonts/Fraunces-roman.var.woff2") format("woff2");
+  }
+  @font-face{
+    font-family:"Geist"; font-style:normal; font-weight:100 900; font-display:block;
+    src:url("../fonts/Geist.var.woff2") format("woff2");
+  }
+
+  /* ---- brand tokens ---- */
+  :root{
+    --clay:#C15F3C;
+    --tan:#DB8A5F;
+    --cream:#F4F1E8;
+    --ink:#1C1916;
+    --grey:#6E6D66;
+
+    --trim-w:85mm;  --trim-h:55mm;
+    --bleed:3mm;
+    --safe:5mm;
+  }
+
+  /* ---- page: trim + bleed, no printer margins ---- */
+  @page{ size:91mm 61mm; margin:0; }
+
+  html,body{ margin:0; padding:0; background:#8A8078; }
+  *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+  .card{
+    position:relative;
+    width:calc(var(--trim-w) + var(--bleed)*2);   /* 91mm */
+    height:calc(var(--trim-h) + var(--bleed)*2);  /* 61mm */
+    padding:calc(var(--bleed) + var(--safe));     /* bleed + safe margin */
+    overflow:hidden;
+    page-break-after:always;
+    break-after:page;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .front{ background:var(--cream); color:var(--ink); }
+  .back{ background:var(--ink); align-items:center; justify-content:center; }
+
+  /* ---- front ---- */
+  .lockup img{ height:9mm; display:block; }   /* ≈22mm wide lockup, well above the 25mm floor */
+
+  .details{ display:flex; flex-direction:column; gap:0; }
+  .name{
+    font-family:"Fraunces",Georgia,serif; font-weight:600;
+    font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;
+    font-size:5.2mm; line-height:1.05; letter-spacing:-0.01em; margin:0;
+  }
+  .title{
+    font-family:"Geist",system-ui,sans-serif; font-weight:500;
+    font-size:2.5mm; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--clay); margin:1.2mm 0 0;
+  }
+  .rule{ width:9mm; height:0.5mm; background:var(--clay); border-radius:1mm; margin:2.4mm 0; }
+  .contact{
+    font-family:"Geist",system-ui,sans-serif; font-weight:400;
+    font-size:2.7mm; line-height:1.55; color:var(--grey); margin:0;
+  }
+  .contact span{ color:var(--ink); }
+
+  /* ---- back ---- */
+  .back img{ width:16mm; display:block; }
+
+  /* ---- screen preview only (never prints) ---- */
+  @media screen{
+    body{ display:flex; flex-wrap:wrap; gap:10mm; padding:10mm; }
+    .card{ box-shadow:0 4px 24px rgba(0,0,0,.35); }
+    .trim{
+      position:absolute; inset:var(--bleed);
+      outline:0.2mm dashed rgba(193,95,60,.55); pointer-events:none;
+    }
+  }
+  @media print{ .trim{ display:none; } }
+</style>
+</head>
+<body>
+
+<!-- ============ FRONT ============ -->
+<div class="card front">
+  <div class="trim"></div>
+
+  <div class="lockup">
+    <img src="../logo/svg/kortex-lockup-horizontal.svg" alt="Kortex">
+  </div>
+
+  <div class="details">
+    <!-- ===== CARD DETAILS — edit these ===== -->
+    <p class="name">Bharathi</p>
+    <p class="title">Cofounder</p>
+    <div class="rule"></div>
+    <p class="contact">
+      <span>bharathi@kortexconsulting.com</span><br>
+      <span>+91 00000 00000</span><br>
+      kortexconsulting.com
+    </p>
+    <!-- ===================================== -->
+  </div>
+</div>
+
+<!-- ============ BACK ============ -->
+<div class="card back">
+  <div class="trim"></div>
+  <!-- tan on ink — never the clay mark on a dark ground -->
+  <img src="../logo/svg/kortex-mark-tan.svg" alt="Kortex">
+</div>
+
+</body>
+</html>

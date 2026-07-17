@@ -1,0 +1,155 @@
+{
+  "$comment": "Machine-readable Kortex brand tokens. Safe to parse. Colours are authoritative.",
+  "brand": {
+    "name": "Kortex",
+    "legalName": "Kortex Consulting",
+    "website": "https://kortexconsulting.com",
+    "description": "Kortex builds operational AI systems that replace fragmented coordination with connected infrastructure.",
+    "wordmarkText": "Kortex",
+    "wordmarkCasing": "Kortex (capital K, rest lowercase). Never KORTEX, never kortex, never KorteX."
+  },
+  "logo": {
+    "mark": {
+      "name": "K-Badge",
+      "conceptId": "09",
+      "description": "A solid squircle (rounded square) with the letter K knocked out of it, showing the background through the K.",
+      "geometry": {
+        "viewBox": "0 0 48 48",
+        "badge": { "x": 6, "y": 6, "width": 36, "height": 36, "cornerRadius": 10.5 },
+        "note": "Shipped as a flattened compound path with fill-rule=evenodd. No masks, no strokes, no font dependency."
+      }
+    },
+    "files": {
+      "markPrimary": "logo/svg/kortex-mark-clay.svg",
+      "markOnDark": "logo/svg/kortex-mark-tan.svg",
+      "markOnDarkMono": "logo/svg/kortex-mark-cream.svg",
+      "markMono": "logo/svg/kortex-mark-ink.svg",
+      "lockupPrimary": "logo/svg/kortex-lockup-horizontal.svg",
+      "lockupOnDark": "logo/svg/kortex-lockup-horizontal-dark.svg",
+      "lockupMonoInk": "logo/svg/kortex-lockup-horizontal-mono-ink.svg",
+      "lockupMonoCream": "logo/svg/kortex-lockup-horizontal-mono-cream.svg",
+      "lockupStacked": "logo/svg/kortex-lockup-stacked.svg",
+      "lockupSansAlt": "logo/svg/kortex-lockup-horizontal-sans.svg",
+      "wordmarkOnly": "logo/svg/kortex-wordmark-ink.svg",
+      "favicon": "logo/favicon/favicon.ico",
+      "appleTouchIcon": "logo/favicon/apple-touch-icon.png"
+    }
+  },
+  "color": {
+    "clay": {
+      "hex": "#C15F3C",
+      "rgb": [193, 95, 60],
+      "cmyk": [0, 51, 69, 24],
+      "role": "primary",
+      "usage": "The mark on light backgrounds. The one accent colour. Use sparingly."
+    },
+    "clayDeep": {
+      "hex": "#A8492A",
+      "rgb": [168, 73, 42],
+      "cmyk": [0, 57, 75, 34],
+      "role": "accent-dark",
+      "usage": "Hover/pressed states, or clay that needs more contrast on light grounds."
+    },
+    "tan": {
+      "hex": "#DB8A5F",
+      "rgb": [219, 138, 95],
+      "cmyk": [0, 37, 57, 14],
+      "role": "accent-on-dark",
+      "usage": "The mark on ink/dark backgrounds — clay goes muddy on dark, tan does not."
+    },
+    "cream": {
+      "hex": "#F4F1E8",
+      "rgb": [244, 241, 232],
+      "cmyk": [0, 1, 5, 4],
+      "role": "background",
+      "usage": "The default page/card background. This is the Kortex ground, not white."
+    },
+    "paper": {
+      "hex": "#FAF9F4",
+      "rgb": [250, 249, 244],
+      "role": "surface",
+      "usage": "Cards and raised surfaces sitting on cream."
+    },
+    "ink": {
+      "hex": "#1C1916",
+      "rgb": [28, 25, 22],
+      "cmyk": [0, 11, 21, 89],
+      "role": "text",
+      "usage": "All primary text, and the dark ground. Warm near-black — never pure #000."
+    },
+    "warmGrey": {
+      "hex": "#6E6D66",
+      "rgb": [110, 109, 102],
+      "role": "muted",
+      "usage": "Secondary text, captions, labels."
+    },
+    "line": {
+      "hex": "#E4E0D3",
+      "rgb": [228, 224, 211],
+      "role": "border",
+      "usage": "Hairlines, dividers, card borders."
+    }
+  },
+  "typography": {
+    "display": {
+      "family": "Fraunces",
+      "file": "fonts/Fraunces-roman.var.woff2",
+      "italicFile": "fonts/Fraunces-italic.var.woff2",
+      "weight": 600,
+      "variationSettings": { "opsz": 144, "SOFT": 0, "WONK": 0 },
+      "usage": "The wordmark, headlines, and any editorial voice. This is the Kortex personality.",
+      "license": "SIL Open Font License 1.1",
+      "fallback": "Georgia, serif"
+    },
+    "sans": {
+      "family": "Geist",
+      "file": "fonts/Geist.var.woff2",
+      "usage": "Body copy, UI, navigation, contact details.",
+      "license": "SIL Open Font License 1.1",
+      "fallback": "system-ui, sans-serif"
+    },
+    "mono": {
+      "family": "Geist Mono",
+      "usage": "Small technical labels and eyebrows only. Not shipped in this repo.",
+      "fallback": "ui-monospace, monospace"
+    }
+  },
+  "rules": {
+    "clearSpace": {
+      "value": "0.5 x badge height on every side",
+      "note": "If the mark is 40px tall, keep 20px clear on all four sides. Nothing enters this zone."
+    },
+    "minimumSize": {
+      "markDigital": "16px",
+      "markPrint": "6mm",
+      "lockupDigital": "90px wide",
+      "lockupPrint": "25mm wide"
+    },
+    "backgrounds": {
+      "preferred": "cream #F4F1E8 or paper #FAF9F4 with the clay mark",
+      "dark": "ink #1C1916 with the tan mark (never clay on ink)",
+      "photo": "Use the mono cream lockup over a dark overlay. Never place the clay mark on a busy photo."
+    },
+    "never": [
+      "Do not add gradients, shadows, glows, bevels, or outlines to the mark.",
+      "Do not rotate, skew, stretch, or squash it. Scale proportionally only.",
+      "Do not recolour it outside the palette above (no purple, no blue, no black-on-clay).",
+      "Do not redraw or re-space the K. Use the supplied files.",
+      "Do not put the clay mark on a dark background — use tan.",
+      "Do not set the wordmark in any font other than Fraunces 600 (the supplied SVGs are already outlined).",
+      "Do not use the old purple/indigo K from the internal dashboard. It is retired."
+    ]
+  },
+  "print": {
+    "colourProfile": "Convert via ICC (e.g. FOGRA39 / GRACoL). The CMYK values above are a naive conversion and are a starting point only.",
+    "pantone": "Not specified. Ask the printer to match a physical swatch to #C15F3C rather than guessing a Pantone number.",
+    "resolution": "Vector (SVG/PDF) preferred. If raster is unavoidable use 350 dpi at final size.",
+    "businessCard": {
+      "sizeIndiaEu": "85 x 55 mm",
+      "sizeUs": "88.9 x 50.8 mm (3.5 x 2 in)",
+      "bleed": "3 mm",
+      "safeMargin": "5 mm",
+      "template": "print/business-card.html"
+    }
+  }
+}

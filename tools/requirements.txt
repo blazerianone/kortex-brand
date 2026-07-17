@@ -1,0 +1,6 @@
+shapely
+fonttools
+brotli
+uharfbuzz
+cairosvg
+pillow
